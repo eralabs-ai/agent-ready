@@ -50,4 +50,4 @@ Audit the path from "agent arrives" to "agent makes its first successful call". 
 
 ## Payments (only where agents transact)
 
-If your product handles commerce, agent-payment protocols matter (x402, MPP, ACP, UCP, AP2). These are complementary - supporting any one is meaningful; you do not need all of them. If your product has no commerce surface, skip this entirely; it does not apply.
+If your product sells something, an agent needs a machine-completable path to pay you - this is the "pay you" pillar, covered in full in `payments.md` (machine-completable checkout, agent payment protocols, idempotent charges). It is a distinct surface from auth; do not conflate getting credentials with settling a payment. If your product has no commerce surface, skip it entirely.

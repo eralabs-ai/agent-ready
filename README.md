@@ -1,8 +1,12 @@
 # agent-ready
 
-An Agent Skill that helps coding agents build software other AI agents can actually use - discoverable, understandable, authenticatable, integrable, and able to hand back to a human when needed.
+> An Agent Skill that helps coding agents build software other AI agents can actually use.
 
-Published by [Ora](https://ora.ai), the standard for how AI agents choose who to work with. It works across every [agentskills.io](https://agentskills.io) client (Claude Code, Cursor, Copilot, Gemini CLI, Windsurf, and more).
+Most software is built for humans to find, evaluate, and operate. Agents do it differently: they do not browse a list of options, they pick one product and act on a user's behalf. A product an agent cannot find, understand, access, operate, or pay is invisible to that decision and fails silently.
+
+`agent-ready` is a build-time companion for coding agents. When an agent designs an API, an auth flow, docs, an MCP server, an interactive UI, an `llms.txt`, or a checkout, this skill makes it bake agent-readiness in from the start - so the product works the first time an agent arrives, instead of being retrofitted later.
+
+Published by [Ora](https://ora.ai), the standard for how AI agents choose who to work with. Built on the open [agentskills.io](https://agentskills.io) format, so it works across Claude Code, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and the rest of the ecosystem.
 
 ## Install
 
@@ -10,44 +14,61 @@ Published by [Ora](https://ora.ai), the standard for how AI agents choose who to
 npx skills add eralabs-ai/agent-ready
 ```
 
-Install globally (available across all your projects):
+Install globally, available across all your projects:
 
 ```bash
 npx skills add eralabs-ai/agent-ready -g -y
 ```
 
-## What it does
+The [`skills` CLI](https://skills.sh) installs to the right place for whichever agent you use.
 
-Agents do not present a list of options the way a search engine does - they choose one product and act on a user's behalf. A product an agent cannot find, understand, authenticate to, or operate is invisible to that decision and fails silently.
+## What it covers
 
-`agent-ready` is a build-time companion. When a coding agent designs an API, auth flow, docs, an MCP server, `llms.txt`, or any public surface, this skill makes it bake agent-readiness in across five layers:
+Agent-readiness is a sequence - the steps an agent works through when trying to use you. Each maps to one layer Ora scores:
 
-1. **Discovery** - can an agent find you in the registries and searches it checks?
-2. **Identity** - does an agent understand what you do and when to use you?
-3. **Auth and access** - can an agent authenticate and act without a human in the loop?
-4. **Integration** - can an agent operate the product end to end?
-5. **UX handoff** - when a decision needs a human, can the agent hand back to a UI a human acts on?
+| Can an agent... | Layer | What you build |
+|---|---|---|
+| **Find you?** | Discovery | `llms.txt`, registries, sitemap, crawler access |
+| **Understand you?** | Identity | structured data, machine-readable docs and pricing, when-to-use |
+| **Access you?** | Auth and access | self-serve keys, OAuth, agent auth, low onboarding friction |
+| **Use you?** | Integration | OpenAPI, an MCP server, JSON errors, idempotency, pagination |
+| **Pay you?** | Agentic commerce | a machine-completable checkout and agent payment rails (where relevant) |
+| **Hand back to you?** | In-agent experience | MCP Apps for the confirm / select / authorize moments a human must own |
 
-Each layer has a reference file with concrete patterns and pitfalls (`references/`), and copy-and-fill templates for `llms.txt`, OpenAPI, an MCP server card, and an A2A agent card live in `assets/`.
+If you want the one-line mnemonic: can agents **see** you, **use** you, and **pay** you?
+
+Each step has a reference file with concrete patterns and pitfalls in [`references/`](references/), and copy-and-fill templates (`llms.txt`, OpenAPI, an MCP server card, an MCP App tool, an A2A agent card) in [`assets/`](assets/).
 
 ## Verify what you built
 
-Ora measures the same five layers at run time. After shipping, verify:
+Ora measures these same steps at run time. After shipping, check your score:
 
 ```bash
 curl https://ora.ai/api/score/yourdomain.com
 ```
 
-A convenience wrapper is in `scripts/verify-with-ora.sh`. See [ora.ai](https://ora.ai) for the full methodology.
+There is a convenience wrapper in [`scripts/verify-with-ora.sh`](scripts/verify-with-ora.sh). Agents can also verify and discover via Ora's MCP server at `https://ora.ai/api/mcp` (`scan_domain`, `get_score`, `discover_products`, `get_feedback`). The result breaks down by layer, so you see exactly where an agent would lose your product. Endpoint and tool reference: [`references/verify-with-ora.md`](references/verify-with-ora.md). Full methodology at [ora.ai](https://ora.ai).
 
 ## Layout
 
 ```
-SKILL.md           the skill an agent loads: when-to-use + 5-layer build guide
-references/         deep detail per layer, loaded on demand
-assets/             templates: llms.txt, OpenAPI, MCP server card, agent card
+SKILL.md            the skill an agent loads: the agent journey + build guide
+references/         deep detail per step, loaded on demand
+  discovery.md  identity.md  auth.md  integration.md  payments.md
+  ux-handoff.md  verify-with-ora.md
+assets/             templates to copy and fill in
+  llms.txt.template  openapi.skeleton.json  mcp-server-card.template.json
+  mcp-app-tool.example.json  agent-card.template.json
 scripts/            verify-with-ora.sh
 ```
+
+## About Ora
+
+Ora is the PageRank for the agentic era - the standard for how agents choose who to work with. It scans any product an agent might transact with on a user's behalf and ranks how ready it is to be used by agents. Learn more at [ora.ai](https://ora.ai).
+
+## Contributing and feedback
+
+Issues and pull requests are welcome. If a recommendation here is wrong, out of date, or missing a protocol agents now expect, [open an issue](https://github.com/eralabs-ai/agent-ready/issues) - the agentic web moves fast and this skill is meant to move with it.
 
 ## License
 
