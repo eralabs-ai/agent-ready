@@ -1,8 +1,8 @@
 # agent-ready
 
-> An Agent Skill that helps coding agents build software other AI agents can actually use.
+> An Agent Skill that helps coding agents build software other agents can use.
 
-Most software is built for humans to find, evaluate, and operate. Agents do it differently: they do not browse a list of options, they pick one product and act on a user's behalf. A product an agent cannot find, understand, access, operate, or pay is invisible to that decision and fails silently.
+Most software is built for humans to find, evaluate, and operate. Agents do it differently: they do not browse a list of options, they pick one product and act on a user's behalf. A product an agent cannot find, understand, access, operate, or pay is invisible to that decision and fails.
 
 `agent-ready` is a build-time companion for coding agents. When an agent designs an API, an auth flow, docs, an MCP server, an interactive UI, an `llms.txt`, or a checkout, this skill makes it bake agent-readiness in from the start - so the product works the first time an agent arrives, instead of being retrofitted later.
 
