@@ -98,7 +98,7 @@ These are the difference between an agent succeeding and silently failing:
 
 ### SDKs, CLI, webhooks
 
-- SDK packages in the major languages (npm, PyPI, Go, RubyGems), well-named so they are discoverable.
+- SDK packages in the major languages (npm, PyPI, Go, RubyGems), well-named so they are discoverable. A well-named package is itself a registry entry — it is how agents and developers find your product by capability, not just by domain.
 - A CLI (npm / PyPI / Homebrew) where it fits.
 - Webhooks with signature verification (HMAC-SHA256, `X-Signature` or similar) so an agent can trust and react to events.
 - `function calling` compatibility: an OpenAPI spec that maps cleanly to tool/function schemas across model providers.

@@ -17,7 +17,7 @@ Copy `assets/llms.txt.template`.
 ## Sitemap and robots
 
 - `GET /sitemap.xml` should return valid XML (`<urlset>` or `<sitemapindex>`).
-- `robots.txt` should carry an explicit AI-crawler policy. Be deliberate: you can allow search/answer agents while restricting training crawlers, or declare Content Signals. Silence is ambiguous.
+- `robots.txt` should carry an explicit AI-crawler policy. Be deliberate: you can allow search/answer agents while restricting training crawlers, or declare Content Signals. Silence is ambiguous. Template: `assets/robots.txt.template`.
 
 ## Do not block agent crawlers
 

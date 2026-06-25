@@ -27,6 +27,16 @@ Load this skill when the task involves any public-facing or integration surface 
 
 Do not over-apply it to general SEO, human-only UX, or purely internal infra (internal CI, data backup) where no external agent will ever interact. If unsure, ask: "would an agent ever do this on a user's behalf?" If yes, this skill applies.
 
+## Two modes: building vs. improving
+
+This skill is used in two distinct ways — start from the one that matches your situation.
+
+**Building (greenfield or adding a new surface).** Start at the greenfield quick start below, build each relevant layer in order, then verify with Ora once deployed. The reference files are your build patterns; read the one for the layer you are working on.
+
+**Improving (existing product).** Start by scanning with Ora (`scripts/verify-with-ora.sh` or the `scan_domain` MCP tool) and reading the per-check results. Rank the `fail`/`warning` checks by `estScoreGain`, then jump directly to the reference file for the failing check's layer (`discovery.md`, `identity.md`, `access.md`, `payments.md`, `experience.md`). Fix a batch, rescan, repeat. The greenfield baseline and per-layer summaries below are context; the Ora result is your actual work queue.
+
+See "Verify and improve with Ora" (near the bottom of this file) and `references/verify-with-ora.md` for the full improve loop.
+
 ## The agent journey: can an agent find, understand, access, use, pay, and hand back to you?
 
 Agent-readiness is a sequence. An agent works through these steps in order, and each is a gate for the next - if it cannot find you it never understands you; if it cannot access you it never uses you. The first five are what an agent does on its own; handing back to a human is the deliberate exception - the one moment you pull a person in for a decision an agent should not make alone - which is why it comes last. These six steps roll up to the **five** layers Ora actually scores - Discovery, Identity, Access, Payments, Experience. Two of the steps, *access you* and *use you*, are the same scored layer: to Ora, "can an agent get in" and "can an agent operate you" are one question (**Access**: connect, authenticate, and operate). Read the reference for the step you are working on.
