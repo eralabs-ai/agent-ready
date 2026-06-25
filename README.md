@@ -6,7 +6,7 @@ Most software is built for humans to find, evaluate, and operate. Agents do it d
 
 `agent-ready` is a build-time companion for coding agents. When an agent designs an API, an auth flow, docs, an MCP server, an interactive UI, an `llms.txt`, or a checkout, this skill makes it bake agent-readiness in from the start - so the product works the first time an agent arrives, instead of being retrofitted later.
 
-Published by [Ora](https://ora.ai), the standard for how AI agents choose who to work with. Built on the open [agentskills.io](https://agentskills.io) format, so it works across Claude Code, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and the rest of the ecosystem.
+Published by [Ora](https://ora.ai), the standard for how AI agents work with products and services. Built on the open [agentskills.io](https://agentskills.io) format, so it works across Claude Code, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and the rest of the ecosystem.
 
 ## Install
 
