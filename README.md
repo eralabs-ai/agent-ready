@@ -11,13 +11,13 @@ Published by [Ora](https://ora.ai), the standard for how AI agents work with pro
 ## Install
 
 ```bash
-npx skills add eralabs-ai/agent-ready
+npx skills add oradotai/agent-ready
 ```
 
 Install globally, available across all your projects:
 
 ```bash
-npx skills add eralabs-ai/agent-ready -g -y
+npx skills add oradotai/agent-ready -g -y
 ```
 
 The [`skills` CLI](https://skills.sh) installs to the right place for whichever agent you use.
@@ -68,7 +68,7 @@ Ora is the PageRank for the agentic era - the standard for how agents choose who
 
 ## Contributing and feedback
 
-Issues and pull requests are welcome. If a recommendation here is wrong, out of date, or missing a protocol agents now expect, [open an issue](https://github.com/eralabs-ai/agent-ready/issues) - the agentic web moves fast and this skill is meant to move with it.
+Issues and pull requests are welcome. If a recommendation here is wrong, out of date, or missing a protocol agents now expect, [open an issue](https://github.com/oradotai/agent-ready/issues) - the agentic web moves fast and this skill is meant to move with it.
 
 ## License
 

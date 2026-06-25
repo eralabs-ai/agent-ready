@@ -4,7 +4,7 @@ description: Build software that AI agents can see, use, and pay. Use this skill
 license: MIT
 metadata:
   homepage: https://ora.ai
-  author: eralabs (Ora)
+  author: Ora
 ---
 
 # Agent-Ready: build for the agentic web
