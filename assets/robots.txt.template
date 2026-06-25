@@ -9,9 +9,6 @@ Disallow: /
 User-agent: ByteSpider
 Disallow: /
 
-User-agent: anthropic-ai
-Disallow: /
-
 # Answer agents & search crawlers — allowed
 User-agent: GPTBot
 Allow: /
