@@ -8,7 +8,7 @@ AI crawlers and many agents do not execute JavaScript. The meaningful content mu
 
 - Real heading hierarchy: one `<h1>`, then `<h2>`/`<h3>` without large skipped levels.
 - A healthy content-to-markup ratio. If readable text is under ~1% of the HTML bytes, an agent burns its budget parsing markup.
-- If the app is client-rendered, provide a fallback: server-render the key pages, or support markdown content negotiation (`GET /` with `Accept: text/markdown`) and/or `.md` URL variants (`/index.md`, `/docs/page.md`).
+- If the app is client-rendered, provide a fallback: server-render the key pages (the load-bearing fix), or - *(emerging)* - support markdown content negotiation (`GET /` with `Accept: text/markdown`, ideally with a `Vary: Accept` header) and/or `.md` URL variants (`/index.md`, `/docs/page.md`).
 
 ## Consistent, machine-readable description
 
@@ -60,7 +60,7 @@ Make docs reachable without JS and linked with real `<a href>` anchors from the 
 ## Machine-readable pricing
 
 - A `/pricing` (or `/plans`) page with `schema.org/Offer` JSON-LD.
-- Optionally `/pricing.md` or `/.well-known/pricing.md`: a machine-readable file with plan tiers and costs an agent can read directly.
+- Optionally `/pricing.md` or `/.well-known/pricing.md` *(emerging)*: a machine-readable file with plan tiers and costs an agent can read directly. The `/pricing` page above is the load-bearing signal; this `.md` convention is a forward bet.
 
 ## When-to-use guidance
 
@@ -70,8 +70,8 @@ State explicitly when an agent should choose you and for what. Put it in `llms.t
 
 Where applicable:
 
-- `/.well-known/agent-skills/index.json` (agentskills.io schema) if you publish skills.
-- `/.well-known/agent-card.json` (A2A Agent Card) if you participate in agent-to-agent flows. Template in `assets/`.
+- `/.well-known/agent-skills/index.json` (agentskills.io schema) if you publish skills *(emerging)*.
+- `/.well-known/agent-card.json` (A2A Agent Card) if you participate in agent-to-agent flows. Template in `assets/` *(emerging)*.
 - `/.well-known/mcp.json` or `/.well-known/mcp/manifest.json` to advertise an MCP server with display name, icon, and description.
 
 ## Trust anchors

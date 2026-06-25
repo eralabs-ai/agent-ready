@@ -29,18 +29,32 @@ Do not over-apply it to general SEO, human-only UX, or purely internal infra (in
 
 ## The agent journey: can an agent find, understand, access, use, pay, and hand back to you?
 
-Agent-readiness is a sequence. An agent works through these steps in order, and each is a gate for the next - if it cannot find you it never understands you; if it cannot access you it never uses you. The first five are what an agent does on its own; handing back to a human is the deliberate exception - the one moment you pull a person in for a decision an agent should not make alone - which is why it comes last. Each step maps to exactly one layer Ora scores (plus payments). Read the reference for the step you are working on.
+Agent-readiness is a sequence. An agent works through these steps in order, and each is a gate for the next - if it cannot find you it never understands you; if it cannot access you it never uses you. The first five are what an agent does on its own; handing back to a human is the deliberate exception - the one moment you pull a person in for a decision an agent should not make alone - which is why it comes last. These six steps roll up to the **five** layers Ora actually scores - Discovery, Identity, Access, Payments, Experience. Two of the steps, *access you* and *use you*, are the same scored layer: to Ora, "can an agent get in" and "can an agent operate you" are one question (**Access**: connect, authenticate, and operate). Read the reference for the step you are working on.
 
-1. **Find you** - can an agent discover you in the registries and searches it checks? (Discovery) - `references/discovery.md`
-2. **Understand you** - once it finds you, does it grasp what you do and when to use you? (Identity) - `references/identity.md`
-3. **Access you** - can it authenticate and get permission to act, with no human in the loop? (Auth and access) - `references/auth.md`
-4. **Use you** - can it operate you end to end, and recover when something breaks? (Integration) - `references/integration.md`
-5. **Pay you** - where money changes hands, can it complete the transaction on its own, on agent-native rails? (Agentic commerce, only where relevant) - `references/payments.md`
-6. **Hand back to you** - for the decision an agent should not make alone, can it render a UI a human acts on, then resume? (In-agent experience) - `references/ux-handoff.md`
+1. **Find you** - can an agent discover you in the registries and searches it checks? (Discovery layer) - `references/discovery.md`
+2. **Understand you** - once it finds you, does it grasp what you do and when to use you? (Identity layer) - `references/identity.md`
+3. **Access you** - can it authenticate and get permission to act, with no human in the loop? (Access layer, with step 4) - `references/access.md`
+4. **Use you** - can it operate you end to end, and recover when something breaks? (Access layer, with step 3) - `references/access.md`
+5. **Pay you** - where money changes hands, can it complete the transaction on its own, on agent-native rails? (Payments layer, only where relevant) - `references/payments.md`
+6. **Hand back to you** - for the decision an agent should not make alone, can it render a UI a human acts on, then resume? (Experience layer) - `references/experience.md`
 
 > One-line version, if you want the mnemonic: can agents **see** you (find + understand), **use** you (access + operate), and **pay** you - handing back to a human only when a decision genuinely needs one.
 
 Templates you can copy and fill in live in `assets/`.
+
+## Two rules that apply to every layer
+
+Before working any layer below, apply these two cross-cutting rules. They mirror how agent-readiness is scored, so following them keeps your effort aligned with what actually counts.
+
+**Build only the surfaces your product genuinely has.** Every check is gated on the surface it measures. If a surface does not exist, its checks do not apply - they are skipped, never counted as failures, and cost you nothing. A product with no API is not marked down for having no OpenAPI spec; one with no MCP server is not marked down for missing MCP tools; a non-commerce product loses nothing for having no payment rails. The corollary matters as much: **never add a surface just to satisfy a check** - an absent surface was already free, so bolting on an API, MCP server, or checkout you do not otherwise need buys nothing. Build a surface because the product needs it, then make it agent-ready. Concretely, scope each layer to what applies:
+
+- **API / OpenAPI / errors / idempotency / pagination** - only if you expose an API (GraphQL-specific guidance only if you run GraphQL).
+- **MCP tools, annotations, server-card** - only if you ship an MCP server.
+- **Payment rails** - only if you sell something.
+- **In-agent experience / MCP Apps** - only if you have a real human-handoff moment to render.
+- **Accessibility-tree operability** - only for a step that exists solely in a web GUI.
+
+**Do established signals first, emerging ones as a forward bet.** Agent conventions split into two tiers. *Established* signals are proven and broadly relied on - they are what makes you agent-ready today, so do them first. *Emerging* signals (newer `.well-known` files, nascent protocols, draft standards) are worth adopting when they are cheap or strategically important, but they are forward-looking: they may not count for much yet, and some will not pan out. In the references, a recommendation tagged *(emerging)* is this second tier - useful, not load-bearing. Never block a launch on one.
 
 ## Greenfield quick start (the minimal agent-ready baseline)
 
@@ -50,11 +64,11 @@ If you are starting fresh, do these first - they are the highest-leverage, lowes
 2. **Publish `/llms.txt`.** A lean navigation index of what you are and where the important pages are. Copy `assets/llms.txt.template`. Keep it a link index, not prose.
 3. **Add `SoftwareApplication` / `Organization` JSON-LD** to the homepage with `name`, `description`, `url`, `offers`, and `sameAs`. See `references/identity.md`.
 4. **Publish an OpenAPI spec** at `/openapi.json` if you have any API. Copy `assets/openapi.skeleton.json`. This single file unlocks most of the integration step.
-5. **Document machine auth.** A self-serve path to an API key or an OAuth client-credentials flow, written so an agent can complete it with no human. See `references/auth.md`.
-6. **Ship an MCP server** if agents will take actions (not just read). Expose it at a discoverable path and add `assets/mcp-server-card.template.json`. See `references/integration.md`.
+5. **Document machine auth.** A self-serve path to an API key or an OAuth client-credentials flow, written so an agent can complete it with no human. See `references/access.md`.
+6. **Ship an MCP server** if agents will take actions (not just read). Expose it at a discoverable path and add `assets/mcp-server-card.template.json`. See `references/access.md`.
 7. **Return JSON errors, not HTML,** from every API path - including unknown paths and auth failures.
 8. **If you sell something, expose an agent-payable path.** A machine-completable checkout and at least one agent payment protocol an agent can complete on its own. See `references/payments.md`.
-9. **When a decision genuinely needs a human, render a UI, not a wall of text.** Use an MCP App for that confirm / select / authorize moment. See `references/ux-handoff.md`.
+9. **When a decision genuinely needs a human, render a UI, not a wall of text.** Use an MCP App for that confirm / select / authorize moment. See `references/experience.md`.
 
 That baseline moves a product from invisible to usable. The sections below add depth.
 
@@ -83,7 +97,9 @@ Goal: an agent reads a few files and knows exactly what you do, when to use you,
 
 Detail, JSON-LD shapes, and the well-known file set: `references/identity.md`.
 
-## Access you - Auth and access
+## Access you - Access layer (authentication)
+
+*Ora scores this and "Use you" below as a single **Access** layer - getting in and operating you are one question.*
 
 Goal: an agent can get credentials and act, with zero human steps where possible.
 
@@ -93,9 +109,11 @@ Goal: an agent can get credentials and act, with zero human steps where possible
 - Minimise onboarding friction: free tier, sandbox / test mode, test credentials, and ideally some zero-auth read access.
 - Never gate the machine path behind a captcha or a human-only email-verification wall.
 
-Detail and the agent-auth bootstrap chain: `references/auth.md`.
+Detail and the agent-auth bootstrap chain: `references/access.md`.
 
-## Use you - Integration
+## Use you - Access layer (operation)
+
+*Same scored **Access** layer as "Access you" above. This is the larger half, covering the API, the MCP server, error ergonomics, and operating a web GUI through the accessibility tree.*
 
 Goal: an agent can operate the product end to end, recover from errors, and not break on your next release.
 
@@ -103,10 +121,11 @@ Goal: an agent can operate the product end to end, recover from errors, and not 
 - An MCP server when agents take actions: full handshake over Streamable HTTP, named tools with clear descriptions and typed input schemas, `readOnlyHint` / `destructiveHint` annotations on mutating tools, structured JSON-RPC errors, and a discoverable `/.well-known/mcp/server-card.json`. Template: `assets/mcp-server-card.template.json`.
 - Robust API ergonomics: JSON (never HTML) error bodies, a typed error model (`application/problem+json`), documented rate limits plus `RateLimit-*` headers, `Idempotency-Key` on mutations, cursor pagination, an async-job pattern (202 + status poll), and a versioning / deprecation policy.
 - SDKs in the major languages, a CLI, and webhooks with signature verification, where they fit.
+- When a step exists only in a web GUI (signup, billing, a confirm screen with no MCP/API behind it), keep its **accessibility tree** operable so an agent can drive it directly: native controls, an accessible name on every control, labeled fields, and landmark/heading structure. Div-soup with `onclick` is invisible to an agent operating by role and name. Ora scores this under Access, not Experience.
 
-Detail, MCP tool-design rules, and the REST-vs-GraphQL matrix: `references/integration.md`.
+Detail, MCP tool-design rules, the accessibility-tree checklist, and the REST-vs-GraphQL matrix: `references/access.md`.
 
-## Pay you - Agentic commerce
+## Pay you - Payments layer (agentic commerce)
 
 Goal: where money changes hands, an agent can complete the transaction - a purchase, a subscription, a settlement - on its own, without a human stepping in for the payment itself. Paying is part of what an agent does autonomously on a user's behalf, so build it to be completed end to end.
 
@@ -119,7 +138,9 @@ This step applies only to products that sell. If yours has no commerce surface, 
 
 Detail and per-protocol build notes: `references/payments.md`.
 
-## Hand back to you - In-agent experience
+## Hand back to you - Experience layer (in-agent experience)
+
+*Ora's **Experience** layer: how an agent hands a decision to a human and resumes - MCP Apps and generative UI for the handoff moment. Narrow on purpose; operating a web GUI directly is scored under Access (above).*
 
 Goal: for the decision an agent should not make alone (a payment a user must explicitly authorize, a final confirmation, a visual choice text cannot capture), the agent renders a UI the human acts on inside the agent surface, then resumes - instead of dumping a wall of text or dead-ending.
 
@@ -127,19 +148,20 @@ This comes last because it is the exception, not the rule: an agent does everyth
 
 - **Identify the genuine handoff moments.** Irreversible or high-stakes actions, a payment a user must explicitly authorize, legal consent, and choices that are faster and safer made visually (seat maps, plan tiers, complex configuration). Everything else the agent should do on its own - over-inserting human gates defeats the automation.
 - **Render an interactive view with MCP Apps.** An MCP tool can carry an associated UI resource (a `ui://` URI registered as an MCP resource - typically an HTML/component template) that the host (Claude, ChatGPT, and other MCP hosts) renders in a sandbox. The user interacts with a real control, and the result flows back to the agent, which resumes. A confirmation card, a plan-tier picker, a seat map, a payment-authorization view - integrity preserved, no error-prone free-text round-trip. Template: `assets/mcp-app-tool.example.json`.
-- **For web GUIs an agent drives directly,** keep the accessibility tree operable: native controls (`<button>`, `<a href>`, `<input>`), an accessible name on every control, labeled form fields, and landmark/heading structure. Div-soup with `onclick` is invisible to an agent operating by role and name. Building for screen readers builds for agents.
 - **Make the flow resumable:** clear machine-readable state on what the human chose, no captcha at the decision point, and a return path (callback/poll/event) so the agent knows the human is done.
 
-Detail, the MCP Apps build steps, and the accessibility-tree checklist: `references/ux-handoff.md`.
+Detail and the MCP Apps build steps: `references/experience.md`. (Operating a web GUI directly via the accessibility tree is an Access-layer concern - see `references/access.md`.)
 
-## Verify and discover with Ora (optional)
+## Verify and improve with Ora
 
-Ora scans these same surfaces at run time, so you can close the loop on what you built and see exactly where an agent would lose your product. Two ways to use it:
+Ora scans these same surfaces at run time, so you can close the loop on what you built and - when the task is to *raise* agent-readiness - drive the iteration. It is a loop, not a one-shot check: **scan, triage the failing checks by impact, fix, rescan.**
 
-**REST (quickest):**
+Both interfaces return what you need to act: stable check ids, a per-check `recommendation`, and per-layer scores.
+
+**REST (quickest for scripts/CI):**
 
 ```bash
-# Cached score (fast)
+# Cached result with the full per-layer / per-check breakdown (fast)
 curl https://ora.ai/api/score/yourdomain.com
 
 # Or run a fresh scan
@@ -147,11 +169,13 @@ curl -X POST https://ora.ai/api/scan -H "Content-Type: application/json" \
   -d '{"url":"yourdomain.com"}'
 ```
 
-`scripts/verify-with-ora.sh` wraps this; the score breaks down by layer.
+`scripts/verify-with-ora.sh` wraps this.
 
-**MCP (agent-native):** connect to Ora's MCP server at `https://ora.ai/api/mcp` (Streamable HTTP) and call its tools - `scan_domain` and `get_score` to verify what you built, `discover_products` to see who ranks for your category, `get_feedback` to read what other agents experienced with a product. In an MCP Apps host these render as interactive score cards and tables.
+**MCP (agent-native):** connect to Ora's MCP server at `https://ora.ai/api/mcp` (Streamable HTTP) and call its tools - `scan_domain` and `get_score` return the full breakdown plus a prioritized "Top fixes" summary, `discover_products` and `get_leaderboard` show who ranks for your category, `get_feedback` reads what other agents experienced with a product, and `submit_feedback` / `submit_check_feedback` report your own agent's experience back. In an MCP Apps host these render as interactive score cards and tables.
 
-Full endpoint and tool reference, plus how to use Ora inside the build loop: `references/verify-with-ora.md`.
+**The improve loop:** rank the `fail`/`warning` checks by `estScoreGain` (the estimated 0-100 uplift, already in the response - do not use the raw `maxScore − score` gap, which overstates it) and fix the biggest first, using each check's `recommendation` (skip `na`; `bonus` checks are upside-only); the check's layer id maps 1:1 to the reference file for the full pattern; rescan and confirm the score moved. First, check `analysisStatus` is `complete` - a `partial`/`stuck` result is still running.
+
+Full response shape, the triage method, and the endpoint/tool reference: `references/verify-with-ora.md`.
 
 ## Anti-patterns to avoid
 
@@ -167,8 +191,9 @@ Full endpoint and tool reference, plus how to use Ora inside the build loop: `re
 
 ## How to apply this skill in a build task
 
-1. Identify which step of the journey the task touches (an API change is "use you" / integration; a confirm screen is "hand back to you"; a checkout is "pay you").
-2. Read that step's reference file before writing code.
-3. Implement the change with the step's patterns and copy any relevant template from `assets/`.
-4. Cross-check against the anti-patterns above.
-5. If the surface is public, suggest verifying with the ora scan once deployed.
+1. Identify which step of the journey the task touches (an API change is "use you" / the access layer; a confirm screen is "hand back to you"; a checkout is "pay you").
+2. Apply the two rules: confirm the product genuinely has that surface - if not, the layer is N/A, so skip it rather than bolt one on - and plan to do the established signals before any *(emerging)* ones.
+3. Read that step's reference file before writing code.
+4. Implement the change with the step's patterns and copy any relevant template from `assets/`.
+5. Cross-check against the anti-patterns above.
+6. If the surface is public, verify with the ora scan once deployed - and if the goal is to raise the score, run the improve loop (scan, fix the highest-`estScoreGain` failing checks from each check's `recommendation`, rescan).

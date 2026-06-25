@@ -10,7 +10,7 @@ A markdown navigation index served at `/llms.txt` (and optionally `/.well-known/
 - Link out to the real content (docs, OpenAPI, MCP, pricing). Do not inline paragraphs.
 - 100+ characters of real content. Files under that are treated as placeholders and earn nothing.
 - Serve the file body, not your HTML homepage shell. A common misconfiguration is an SPA catch-all that returns the app shell for every path, including `/llms.txt`. The content type does not matter (text/plain, text/markdown both fine); returning HTML does.
-- Optional depth: per-section files (`/docs/llms.txt`, `/api/llms.txt`) for large products.
+- Optional depth *(emerging)*: per-section files (`/docs/llms.txt`, `/api/llms.txt`) for large products.
 
 Copy `assets/llms.txt.template`.
 
@@ -36,9 +36,9 @@ Register where agents actually look:
 
 - **MCP registries** if you ship an MCP server: Smithery, mcp.so, the official MCP registry, plus a GitHub repo and npm package. Bi-directional verification matters - the registry entry should link to your domain and your domain should link back.
 - **Package registries**: npm and PyPI for any SDK or CLI. A discoverable, well-named SDK package is a strong discovery and integration signal.
-- **skills.sh**: if you publish an agent skill (like this one), it is discoverable there via install telemetry.
+- **skills.sh** *(emerging)*: if you publish an agent skill (like this one), it is discoverable there via install telemetry.
 - **App directories**: e.g. the ChatGPT app directory, where relevant.
-- **Agent platform configs**: shipping `.claude/`, `.cursor/`, or `.windsurf/` config or rules for your product helps agents that read them.
+- **Agent platform configs** *(emerging)*: shipping `.claude/`, `.cursor/`, or `.windsurf/` config or rules for your product helps agents that read them.
 
 ## Brand and developer-resource discoverability
 
