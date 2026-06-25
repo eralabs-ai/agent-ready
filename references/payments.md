@@ -6,9 +6,9 @@ This pillar applies **only to products that sell**. If yours has no commerce sur
 
 ## The shape of an agent-payable product
 
-1. **A machine-completable checkout.** An agent must be able to drive the purchase through an API or MCP tool - not only through a human-only, multi-step web funnel that ends in a captcha. If checkout exists only in the browser GUI, at least make that GUI operable through the accessibility tree (see `ux-handoff.md`).
+1. **A machine-completable checkout.** An agent must be able to drive the purchase through an API or MCP tool - not only through a human-only, multi-step web funnel that ends in a captcha. If checkout exists only in the browser GUI, at least make that GUI operable through the accessibility tree (see `access.md`).
 2. **Machine-readable pricing.** Publish `/pricing.md` (or `schema.org/Offer` JSON-LD) so an agent knows the cost and terms before it commits. See `identity.md`.
-3. **Idempotent payment calls.** Support an `Idempotency-Key` on the charge/checkout endpoint so a retried call after a timeout never double-charges. See `integration.md`.
+3. **Idempotent payment calls.** Support an `Idempotency-Key` on the charge/checkout endpoint so a retried call after a timeout never double-charges. See `access.md`.
 4. **Structured receipts and errors.** Return a typed success body (order id, amount, status) and typed errors, so an agent can confirm the outcome or retry safely.
 5. **At least one agent payment protocol** (below).
 
@@ -26,7 +26,7 @@ These let an agent discover how to pay and settle programmatically. They are **c
 
 - **Start with discovery.** Before implementing a full settlement flow, make the *existence* of an agent-payable path discoverable - a `/pricing.md`, a `402` on a metered endpoint, or a UCP profile. An agent that cannot tell you accept agent payments will not try.
 - **Reuse, do not reinvent.** If you already use a payment processor, check whether it ships an agent-commerce integration (many now expose ACP/UCP/AP2 rails) before hand-rolling a protocol.
-- **Keep the human handoff for the moments that need it.** Agent payment rails handle the settlement; a final human confirmation for a high-value or irreversible purchase still belongs in an interactive handoff (see `ux-handoff.md`). The goal is no human step for routine payments, with a clean handoff when one is genuinely warranted.
+- **Keep the human handoff for the moments that need it.** Agent payment rails handle the settlement; a final human confirmation for a high-value or irreversible purchase still belongs in an interactive handoff (see `experience.md`). The goal is no human step for routine payments, with a clean handoff when one is genuinely warranted.
 - **Test the unhappy paths.** Declined payment, expired token, duplicate request. An agent needs a structured, retryable signal for each, not an HTML error page.
 
 ## Anti-patterns

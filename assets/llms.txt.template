@@ -11,7 +11,7 @@
 ## API
 
 - [OpenAPI spec](https://yourdomain.com/openapi.json): machine-readable API description
-- [MCP server](https://yourdomain.com/.well-known/mcp.json): tools an agent can call to take action
+- [MCP server](https://yourdomain.com/.well-known/mcp/server-card.json): tools an agent can call to take action
 
 ## Product
 

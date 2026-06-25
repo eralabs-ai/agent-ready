@@ -24,16 +24,16 @@ The [`skills` CLI](https://skills.sh) installs to the right place for whichever 
 
 ## What it covers
 
-Agent-readiness is a sequence - the steps an agent works through when trying to use you. Each maps to one layer Ora scores:
+Agent-readiness is a sequence - the steps an agent works through when trying to use you. The six steps roll up to the **five** layers Ora scores (the Access layer covers both getting in and operating you):
 
 | Can an agent... | Layer | What you build |
 |---|---|---|
 | **Find you?** | Discovery | `llms.txt`, registries, sitemap, crawler access |
 | **Understand you?** | Identity | structured data, machine-readable docs and pricing, when-to-use |
-| **Access you?** | Auth and access | self-serve keys, OAuth, agent auth, low onboarding friction |
-| **Use you?** | Integration | OpenAPI, an MCP server, JSON errors, idempotency, pagination |
-| **Pay you?** | Agentic commerce | a machine-completable checkout and agent payment rails (where relevant) |
-| **Hand back to you?** | In-agent experience | MCP Apps for the confirm / select / authorize moments a human must own |
+| **Access you?** | Access | self-serve keys, OAuth, agent auth, low onboarding friction |
+| **Use you?** | Access | OpenAPI, an MCP server, JSON errors, idempotency, pagination, accessibility tree |
+| **Pay you?** | Payments | a machine-completable checkout and agent payment rails (where relevant) |
+| **Hand back to you?** | Experience | MCP Apps for the confirm / select / authorize moments a human must own |
 
 If you want the one-line mnemonic: can agents **see** you, **use** you, and **pay** you?
 
@@ -53,9 +53,9 @@ There is a convenience wrapper in [`scripts/verify-with-ora.sh`](scripts/verify-
 
 ```
 SKILL.md            the skill an agent loads: the agent journey + build guide
-references/         deep detail per step, loaded on demand
-  discovery.md  identity.md  auth.md  integration.md  payments.md
-  ux-handoff.md  verify-with-ora.md
+references/         deep detail per layer, loaded on demand (one file per Ora layer)
+  discovery.md  identity.md  access.md  payments.md  experience.md
+  verify-with-ora.md
 assets/             templates to copy and fill in
   llms.txt.template  openapi.skeleton.json  mcp-server-card.template.json
   mcp-app-tool.example.json  agent-card.template.json

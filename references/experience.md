@@ -1,6 +1,8 @@
-# Hand back to you - In-agent experience (UX handoff)
+# Experience - hand back to a human and resume
 
 When a decision genuinely needs a human - a payment, a final confirmation, a visual choice text cannot capture - can the agent hand control back to a UI a human can act on, then resume? This is the least understood layer and often the one that breaks an otherwise-ready product. It is also where Ora has the most direct authority: the team helped establish MCP Apps, the open standard for interactive UI in MCP.
+
+> This is Ora's **Experience** layer - how an agent hands a decision to a human and resumes (MCP Apps, generative UI). It is narrow on purpose. Operating a web GUI directly through the accessibility tree is an *Access*-layer concern, scored separately; see `access.md`.
 
 ## Identify genuine handoff moments
 
@@ -11,7 +13,7 @@ Not everything needs a human. Hand back only at moments where a human must, or c
 - **Legal or consent gates**: accepting terms, granting permissions.
 - **Visual or spatial choices**: selecting seats in a theater, picking a plan tier from a comparison, configuring something with many interacting options. A UI prevents typos and wrong selections and is faster and clearer than text.
 
-Everything else the agent should be able to do on its own. Over-inserting human gates defeats the purpose of agent automation.
+Everything else the agent should be able to do on its own. Over-inserting human gates defeats the purpose of agent automation. If your product has no genuine handoff moment, this entire layer is N/A - you lose nothing for it. Do not invent a human gate just to populate it.
 
 ## Render an interactive view with MCP Apps
 
@@ -37,17 +39,13 @@ The agent presents the view, the human acts, and the result flows back to the ag
 - **Degrade gracefully.** Not every host renders MCP Apps yet. Provide a sensible text fallback (a clear textual summary and a structured result) so the flow still completes on hosts without UI support.
 - **Treat the rendered surface as a trust boundary.** Validate anything that comes back from the UI server-side; never trust client-rendered values for an irreversible action.
 
+## A2UI - a parallel generative-UI rail *(emerging)*
+
+MCP Apps is not the only way to render a handoff. A2UI is a parallel, framework-agnostic generative-UI protocol for the same job: the agent describes an interactive view, the host renders it, and the user's interaction flows back as structured data. Ora scores `a2ui-support` under this same Experience layer, alongside MCP Apps - so it satisfies the same handoff need. You do not need both; adopt whichever your stack and target hosts favor (MCP Apps is the established path inside MCP hosts today, A2UI the more host-agnostic emerging one). The handoff principles above - identify the genuine moments, keep presentation separate from the machine-readable outcome, degrade gracefully, treat the rendered surface as a trust boundary - apply to either rail.
+
 ## Web GUIs an agent may drive directly
 
-When there is no MCP/API for a step (signup, billing, a confirm screen that only exists in the UI), an agent operates the web GUI through the accessibility tree. Make that tree operable:
-
-- **Native interactive controls.** Use `<button>`, `<a href>`, `<input>`, `<select>`, `<textarea>`. A `<div onclick>` has the accessibility role `generic` - an invisible affordance the agent cannot target by role and name. Avoid div-soup for anything clickable.
-- **Accessible names on every control.** Visible text, `aria-label`, an associated `<label>`, or `alt`. Icon-only buttons with no name cannot be referenced.
-- **Labeled form fields.** Every input/select/textarea has a `<label for>`, a wrapping `<label>`, or `aria-label`. A placeholder is not a label.
-- **Landmark and heading structure.** A `<main>` plus `nav`/`header`/`footer` landmarks and a sane heading hierarchy, so an agent can navigate by landmark instead of scrolling blindly.
-- **Dynamic widget state.** Expose `aria-expanded`, `aria-checked`, `aria-selected`, `aria-current`, `aria-pressed`, and use `aria-live` / `role=status` / `role=alert` for updates, so an agent perceives state changes after interaction.
-
-This overlaps almost entirely with WCAG accessibility. Building for screen readers builds for agents.
+When there is no MCP/API for a step (signup, billing, a confirm screen that only exists in the UI), an agent operates the web GUI through the accessibility tree. That is an **Access**-layer concern, not Experience - Ora scores those `ax-*` checks under Access. See "Operating a web GUI directly" in `access.md`.
 
 ## Resume after the human acts
 
@@ -56,7 +54,3 @@ Design the flow so the agent can continue once the human has decided:
 - Clear, machine-readable state on what the human chose.
 - No captcha at the decision point - it blocks the resume.
 - A return path (callback, polling, or event) so the agent knows the human is done and what they chose.
-
-## Injection safety
-
-When an agent reads the accessibility tree or page content, hidden instruction text (in `aria-label`, `alt`, `title`, or off-screen content) is an indirect prompt-injection vector. Do not embed instructions for the agent in hidden attributes, and treat any such content found in third-party embeds as a risk.
