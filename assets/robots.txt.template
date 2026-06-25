@@ -1,78 +1,8 @@
-# robots.txt — AI-crawler policy
-# Be deliberate. Silence is treated as "allow" by most crawlers, but an
-# explicit policy lets you differentiate search/answer agents from training
-# crawlers, and lets Content-Signal tools read your intent.
-#
-# Pick ONE of the options below and delete the others.
+# robots.txt — allow AI crawlers so agents can find and cite you.
+# Blocking the major answer agents (ChatGPT-User, Claude-User, PerplexityBot)
+# hides you from AI answers and agent discovery.
 
-Sitemap: https://yourdomain.com/sitemap.xml
-
-# ── Option A: allow all crawlers (discovery + training) ──────────────────────
 User-agent: *
 Allow: /
 
-# ── Option B: allow search/answer agents, block training crawlers ─────────────
-# Answer agents fetch pages for live user queries — blocking them hides you
-# from AI-generated answers. Training crawlers index content for model training.
-# Specify both so the distinction is explicit.
-#
-# User-agent: ChatGPT-User
-# Allow: /
-#
-# User-agent: Claude-User
-# Allow: /
-#
-# User-agent: PerplexityBot
-# Allow: /
-#
-# User-agent: GPTBot
-# Disallow: /
-#
-# User-agent: Google-Extended
-# Disallow: /
-#
-# User-agent: CCBot
-# Disallow: /
-#
-# User-agent: anthropic-ai
-# Disallow: /
-#
-# User-agent: *
-# Allow: /
-
-# ── Option C: block all AI crawlers ──────────────────────────────────────────
-# Use only if you have a strong reason — this makes you invisible to AI answers
-# and agent discovery alike.
-#
-# User-agent: GPTBot
-# Disallow: /
-#
-# User-agent: Google-Extended
-# Disallow: /
-#
-# User-agent: CCBot
-# Disallow: /
-#
-# User-agent: ChatGPT-User
-# Disallow: /
-#
-# User-agent: Claude-User
-# Disallow: /
-#
-# User-agent: ClaudeBot
-# Disallow: /
-#
-# User-agent: anthropic-ai
-# Disallow: /
-#
-# User-agent: PerplexityBot
-# Disallow: /
-#
-# User-agent: OAI-SearchBot
-# Disallow: /
-#
-# User-agent: Applebot-Extended
-# Disallow: /
-#
-# User-agent: *
-# Allow: /
+Sitemap: https://yourdomain.com/sitemap.xml
