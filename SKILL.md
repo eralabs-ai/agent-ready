@@ -37,12 +37,12 @@ Do not over-apply it to general SEO, human-only UX, or purely internal infra (in
 
 Agent-readiness is a sequence - each step gates the next. The first five are what an agent does on its own; handing back to a human is the deliberate exception, which is why it comes last. These six steps roll up to the **five** layers Ora scores - Discovery, Identity, Access, Payments, Experience. *Access you* and *use you* are the same scored layer (**Access**: connect, authenticate, and operate). The reference file for each step holds the full per-layer detail - file shapes, signals, templates, and pitfalls.
 
-1. **Find you** - discover you in the registries and searches it checks. (Discovery) → `references/discovery.md`
-2. **Understand you** - grasp what you do and when to use you. (Identity) → `references/identity.md`
-3. **Access you** - authenticate and get permission to act, no human in the loop. (Access) → `references/access.md`
-4. **Use you** - operate you end to end via your API/MCP server, and recover when something breaks. (Access) → `references/access.md`
-5. **Pay you** - where money changes hands, complete the transaction on agent-native rails. (Payments, only where relevant) → `references/payments.md`
-6. **Hand back to you** - for a decision an agent should not make alone, render a UI a human acts on, then resume. (Experience) → `references/experience.md`
+1. **Discovery — Find you** — get into the registries and indexes an agent checks before it ever reaches your site. `/llms.txt`, `sitemap.xml`, MCP registries, and an explicit AI-crawler policy in `robots.txt` are the primary signals; a product an agent cannot discover is invisible before it can be evaluated. → `references/discovery.md`
+2. **Identity — Understand you** — answer "what is this and when should I use it?" from machine-readable signals alone. Serve real HTML (not a JS shell), add `SoftwareApplication` JSON-LD, and write explicit when-to-use guidance — an agent reading your homepage should extract a clear description without running a browser or digging through docs. → `references/identity.md`
+3. **Access — Access you** — let an agent get credentials and act with zero human steps. A self-serve API key or OAuth `client_credentials` flow, documented agent auth, no captcha wall — the machine path must be completable end to end without a person in the loop. → `references/access.md`
+4. **Access — Use you** — operate your product end to end: call the API, drive the MCP server, recover from errors. A published OpenAPI spec, clear MCP tool descriptions, JSON error bodies, idempotency keys, and rate-limit headers are what let an agent act reliably and resume when something breaks. → `references/access.md`
+5. **Payments — Pay you** *(only where relevant)* — complete a transaction on agent-native rails without routing to a human-only checkout. A machine-completable path (API or MCP) plus at least one agent payment protocol (x402, ACP, UCP, AP2, MPP) and machine-readable pricing so the agent knows the cost before it commits. → `references/payments.md`
+6. **Experience — Hand back to you** — for the one decision an agent should not make alone (an irreversible action, explicit payment auth, a visual choice), render an interactive UI the human acts on inside the agent surface, then resume. MCP Apps deliver a real control rather than a wall of text — integrity preserved, no relay errors. → `references/experience.md`
 
 > Mnemonic: can agents **see** you (find + understand), **use** you (access + operate), and **pay** you - handing back to a human only when a decision genuinely needs one.
 
