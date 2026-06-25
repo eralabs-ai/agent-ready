@@ -1,8 +1,42 @@
-# robots.txt — allow AI crawlers so agents can find and cite you.
-# Blocking the major answer agents (ChatGPT-User, Claude-User, PerplexityBot)
-# hides you from AI answers and agent discovery.
+# robots.txt — be explicit about AI crawlers.
+# Block bulk training/scraper bots; allow answer agents and search crawlers,
+# since blocking those hides you from AI answers and agent discovery.
 
-User-agent: *
+# Training / bulk scrapers — blocked
+User-agent: CCBot
+Disallow: /
+
+User-agent: ByteSpider
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# Answer agents & search crawlers — allowed
+User-agent: GPTBot
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Everyone else — allow, but keep private paths out of the index
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /sign-in
+Disallow: /admin/
+
 Sitemap: https://yourdomain.com/sitemap.xml
+schemamap: https://yourdomain.com/schemamap.xml
