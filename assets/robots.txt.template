@@ -1,39 +1,20 @@
-# robots.txt — be explicit about AI crawlers.
-# Block bulk training/scraper bots; allow answer agents and search crawlers,
-# since blocking those hides you from AI answers and agent discovery.
+# robots.txt — your crawler and AI policy.
+#
+# Allow / Disallow control which crawlers may fetch which paths.
+# Content-Signal declares intent for three distinct uses (set each yes or no):
+#   ai-train  — using your content to train models
+#   search    — indexing for search / answer engines
+#   ai-input  — fetching at answer time to ground a response (RAG, citations)
+# Disallowing a crawler or setting a signal to "no" removes you from that use.
+# Decide each based on what you want agents to do with your content.
 
-# Training / bulk scrapers — blocked
-User-agent: CCBot
-Disallow: /
-
-User-agent: ByteSpider
-Disallow: /
-
-# Answer agents & search crawlers — allowed
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-# Everyone else — allow, but keep private paths out of the index
 User-agent: *
 Allow: /
 Disallow: /auth/
 Disallow: /sign-in
 Disallow: /admin/
+
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 Sitemap: https://yourdomain.com/sitemap.xml
 schemamap: https://yourdomain.com/schemamap.xml
