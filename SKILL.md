@@ -68,6 +68,21 @@ Highest-leverage, lowest-cost moves; do these first, then go deeper in the refer
 8. **If you sell, expose an agent-payable path.** A machine-completable checkout plus at least one agent payment protocol. → `references/payments.md`
 9. **When a decision needs a human, render a UI, not a wall of text.** Use an MCP App for that confirm / select / authorize moment. → `references/experience.md`
 
+### Discovery — be findable before an agent visits
+Goal: get into the registries and indexes an agent checks before it ever reaches your site. `/llms.txt` is the primary signal; without it an agent cataloguing tools may never evaluate you at all. Pair it with `sitemap.xml` and an explicit AI-crawler policy in `robots.txt`.
+
+### Identity — be understandable in seconds
+Goal: answer "what is this and when should I use it?" from machine-readable signals alone. Serving real HTML (not a JS shell) and adding `SoftwareApplication` JSON-LD means an agent reading your homepage extracts a structured description without needing to run a browser or dig through docs.
+
+### Access — let an agent get in and operate you
+Goal: zero human steps from credential request to completed action. An OpenAPI spec makes your API callable; documented machine auth (API key or `client_credentials`) removes the human gate; an MCP server exposes actions; JSON error bodies on every route let the agent recover without guessing.
+
+### Payments — let an agent pay you *(skip if no commerce surface)*
+Goal: make a transaction completable end to end by an agent. A machine-completable checkout plus any one agent payment protocol (x402, ACP, UCP, AP2, MPP) means the agent never routes the user to a separate human-only funnel to complete a purchase.
+
+### Experience — hand off to a human cleanly *(skip if no genuine handoff moments)*
+Goal: for the one decision an agent should not make alone, render a real UI instead of asking the agent to relay choices as free text. An MCP App delivers an interactive control inside the agent host, collects the human's input, and lets the agent resume — no dead end, no relay errors.
+
 ## Verify and improve with Ora
 
 Ora scans these same surfaces at run time. It is a loop, not a one-shot check: **scan, triage the failing checks by impact, fix, rescan.** Both interfaces return stable check ids, a per-check `recommendation`, and per-layer scores.
