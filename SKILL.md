@@ -13,6 +13,8 @@ AI agents now choose and act on a user's behalf - booking, buying, integrating, 
 
 This skill is a build-time companion: bake the plumbing in as you write the code, so the product works the first time an agent arrives instead of being retrofitted later. Each step of the agent journey has a reference file with the full build patterns - **read the reference for the step you are working on before writing code.**
 
+**Division of labor with Ora's live API.** This skill is the *durable* part: the build patterns, the templates, and the prompt to think about agent-readiness while you code (greenfield needs that before any URL exists to scan). The *live* part - the current check catalog, the exact fix for each, and the score impact on a deployed product - lives in Ora's MCP/API, not here. Build with the skill; scan with `scan_domain` for what is actually broken and how to fix it. The skill deliberately does not duplicate that catalog, so it cannot go stale against it.
+
 ## When to use
 
 Load this skill when the task touches any public-facing or integration surface a product an agent might use:
