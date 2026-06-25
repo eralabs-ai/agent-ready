@@ -1,6 +1,6 @@
 # agent-ready
 
-> An Agent Skill that helps coding agents build software other agents can use.
+## An Agent Skill that helps coding agents build software other agents can use.
 
 Most software is built for humans to find, evaluate, and operate. Agents do it differently: they do not browse a list of options, they pick one product and act on a user's behalf. A product an agent cannot find, understand, access, operate, or pay is invisible to that decision and fails.
 
